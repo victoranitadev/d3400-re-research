@@ -1,0 +1,26 @@
+# Safety net — never commit Nikon-copyrighted firmware, keys, or private data.
+# (This repo is analysis + tools only. Keep all of the below OFF GitHub.)
+*.bin
+*.dec
+*.repack
+*.repack.bin
+*k8*
+*K8*
+key_all.json
+keys/
+camera_info*
+*.MOV
+# Bulk firmware-derived dumps / decompiles
+strings.txt
+functions.txt
+functions.csv
+*_decompile*.c
+nr_engine.c
+nr_writers.c
+# Local tooling / junk
+.venv/
+__pycache__/
+*.pyc
+tools/nikon-expeed-tool/
+ghidra_*/
+*.zip

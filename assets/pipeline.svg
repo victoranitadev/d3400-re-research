@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect x="0.5" y="0.5" width="959" height="299" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="28" y="38" font-size="19" font-weight="700" fill="#1b1f24">Modding pipeline — proven on hardware</text>
+  <text x="28" y="58" font-size="12.5" fill="#6b7682">How a stock image becomes a modified one the camera will accept.</text>
+
+  <!-- stage cards -->
+  <g>
+    <!-- 1 -->
+    <rect x="28" y="80" width="156" height="78" rx="9" fill="#eef2f6" stroke="#aeb8c2"/>
+    <text x="106" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#1b1f24">1 · Stock image</text>
+    <text x="106" y="126" text-anchor="middle" font-size="11" font-family="monospace" fill="#44505c">D3400_0113.bin</text>
+    <text x="106" y="144" text-anchor="middle" font-size="11" fill="#6b7682">encrypted</text>
+    <!-- 2 -->
+    <rect x="228" y="80" width="156" height="78" rx="9" fill="#eef2f6" stroke="#aeb8c2"/>
+    <text x="306" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#1b1f24">2 · Decrypt</text>
+    <text x="306" y="126" text-anchor="middle" font-size="11" fill="#44505c">XOR keystream</text>
+    <text x="306" y="144" text-anchor="middle" font-size="11" font-family="monospace" fill="#6b7682">→ .dec plaintext</text>
+    <!-- 3 -->
+    <rect x="428" y="80" width="156" height="78" rx="9" fill="#fff6e6" stroke="#e0b65c"/>
+    <text x="506" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#1b1f24">3 · Patch module</text>
+    <text x="506" y="126" text-anchor="middle" font-size="11" fill="#44505c">edit b1480 bytes</text>
+    <text x="506" y="144" text-anchor="middle" font-size="11" fill="#6b7682">on a copy only</text>
+    <!-- 4 -->
+    <rect x="628" y="80" width="156" height="78" rx="9" fill="#fff6e6" stroke="#e0b65c"/>
+    <text x="706" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#1b1f24">4 · Repack + reseal</text>
+    <text x="706" y="124" text-anchor="middle" font-size="11" fill="#44505c">CRC-16 + K8 SHA-1</text>
+    <text x="706" y="142" text-anchor="middle" font-size="11" fill="#6b7682">re-encrypt</text>
+    <!-- 5 -->
+    <rect x="828" y="80" width="104" height="78" rx="9" fill="#e8f3ec" stroke="#5aa06f"/>
+    <text x="880" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#1b6b38">5 · Flash</text>
+    <text x="880" y="124" text-anchor="middle" font-size="11" fill="#2a4733">via SD card</text>
+    <text x="880" y="142" text-anchor="middle" font-size="10.5" fill="#6b7682">(owner only)</text>
+  </g>
+
+  <!-- arrows with labels -->
+  <g stroke="#6b7682" stroke-width="2" fill="none" marker-end="url(#ah)">
+    <path d="M184 119 H226"/>
+    <path d="M384 119 H426"/>
+    <path d="M584 119 H626"/>
+    <path d="M784 119 H826"/>
+  </g>
+  <g font-size="10" fill="#8a8f96" text-anchor="middle">
+    <text x="205" y="112">key</text>
+    <text x="405" y="112">edit</text>
+    <text x="605" y="112">K8 key</text>
+    <text x="805" y="112">SD</text>
+  </g>
+  <defs>
+    <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#6b7682"/></marker>
+  </defs>
+
+  <!-- result banner -->
+  <rect x="28" y="182" width="904" height="86" rx="9" fill="#e8f3ec" stroke="#5aa06f"/>
+  <text x="48" y="210" font-size="14.5" font-weight="700" fill="#1b6b38">✓ The camera accepts and boots the resealed image</text>
+  <text x="48" y="233" font-size="12" fill="#2a4733">The acceptance gate is a <tspan font-weight="700">symmetric keyed digest</tspan> (CRC-16 + SHA-1 over body‖K8) — not an asymmetric signature.</text>
+  <text x="48" y="253" font-size="12" fill="#2a4733">Reproducing that seal is the whole trick. Confirmed on a real D3400: bitrate mod flashed, booted, <tspan font-weight="700">54.0 Mbps measured</tspan>.</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect x="0.5" y="0.5" width="959" height="429" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="28" y="38" font-size="19" font-weight="700" fill="#1b1f24">Firmware layout &amp; addressing</text>
+  <text x="28" y="58" font-size="12.5" fill="#6b7682">The one module we patch (b1480) runs in place; settings live in RAM at boot. Both reduce to simple offsets.</text>
+
+  <!-- LEFT: .dec file -->
+  <text x="28" y="92" font-size="13" font-weight="700" fill="#44505c">Decrypted file (.dec)</text>
+  <text x="28" y="109" font-size="11" fill="#8a8f96">24,139,012 bytes</text>
+  <rect x="28" y="120" width="228" height="34" rx="5" fill="#f0e9f6" stroke="#9b7ec2"/>
+  <text x="142" y="142" text-anchor="middle" font-size="11.5" fill="#3a2a54">header / prefix</text>
+  <rect x="28" y="154" width="228" height="206" rx="5" fill="#eef2f6" stroke="#aeb8c2"/>
+  <text x="142" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#1b1f24">b1480 module</text>
+  <text x="142" y="206" text-anchor="middle" font-size="11" fill="#44505c">main code + rodata</text>
+  <text x="142" y="224" text-anchor="middle" font-size="11" fill="#44505c">23,352,416 bytes</text>
+  <text x="142" y="250" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#8a8f96">starts at .dec 0xC0092</text>
+
+  <!-- arrow -->
+  <g stroke="#6b7682" stroke-width="2" fill="none" marker-end="url(#ah2)"><path d="M264 250 H318"/></g>
+  <text x="291" y="242" text-anchor="middle" font-size="10.5" fill="#6b7682">loads flat</text>
+  <text x="291" y="266" text-anchor="middle" font-size="10.5" fill="#6b7682">(XIP)</text>
+  <defs><marker id="ah2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#6b7682"/></marker></defs>
+
+  <!-- RIGHT: runtime VA -->
+  <text x="330" y="92" font-size="13" font-weight="700" fill="#44505c">Runtime address space (virtual addresses)</text>
+
+  <!-- ROM block -->
+  <rect x="330" y="104" width="602" height="168" rx="6" fill="#eef2f6" stroke="#aeb8c2"/>
+  <text x="346" y="126" font-size="12.5" font-weight="700" fill="#1b1f24">b1480 — execute-in-place ROM</text>
+  <g font-size="11" font-family="monospace">
+    <text x="346" y="150" fill="#1b1f24">0x90000000</text><text x="470" y="150" fill="#6b7682">module base</text>
+    <rect x="344" y="158" width="10" height="10" rx="2" fill="#5aa06f"/>
+    <text x="364" y="167" fill="#1b1f24">0x90335B00</text><text x="470" y="167" fill="#8a5a00">movie bitrate table   (T1 — buildable)</text>
+    <rect x="344" y="175" width="10" height="10" rx="2" fill="#e0b65c"/>
+    <text x="364" y="184" fill="#1b1f24">0x901503BC</text><text x="470" y="184" fill="#8a5a00">E1 ISP-programming sites   (NR engine)</text>
+    <text x="346" y="201" fill="#1b1f24">0x903639CC</text><text x="470" y="201" fill="#6b7682">last function</text>
+    <rect x="344" y="209" width="10" height="10" rx="2" fill="#cf6b6b"/>
+    <text x="364" y="218" fill="#1b1f24">0x9134E920</text><text x="470" y="218" fill="#8a1f1f">property-accessor table   (T3 — walled)</text>
+    <rect x="344" y="226" width="10" height="10" rx="2" fill="#cf6b6b"/>
+    <text x="364" y="235" fill="#1b1f24">0x903113C8</text><text x="470" y="235" fill="#8a1f1f">menu option-list tables   (T3 — walled)</text>
+    <text x="346" y="259" fill="#1b1f24">0x91646360</text><text x="470" y="259" fill="#6b7682">module end</text>
+  </g>
+
+  <!-- RAM block -->
+  <rect x="330" y="284" width="602" height="96" rx="6" fill="#e9f0f6" stroke="#6f93b5"/>
+  <text x="346" y="306" font-size="12.5" font-weight="700" fill="#1b1f24">RAM — live settings (populated at boot)</text>
+  <g font-size="11" font-family="monospace">
+    <text x="346" y="330" fill="#1b1f24">0x10153150</text><text x="470" y="330" fill="#1f4a6b">CFG struct base</text>
+    <rect x="344" y="338" width="10" height="10" rx="2" fill="#6f93b5"/>
+    <text x="364" y="347" fill="#1b1f24">CFG+0x38C</text><text x="470" y="347" fill="#1b6b38">High-ISO NR level   (T2 — located)</text>
+    <text x="364" y="366" fill="#1b1f24">CFG+0x38D</text><text x="470" y="366" fill="#1b6b38">long-exposure NR level</text>
+  </g>
+
+  <!-- formula footer -->
+  <rect x="28" y="376" width="456" height="36" rx="7" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="44" y="399" font-size="11.5" fill="#1b1f24">Offset: <tspan font-family="monospace" font-weight="700">.dec_off = 0xC0092 + (VA − 0x90000000)</tspan></text>
+  <text x="508" y="399" font-size="10.5" fill="#6b7682">EXPEED 4 · Thumb-2 ARM · SoC boots via on-chip mask ROM (not in the file).</text>
+</svg>

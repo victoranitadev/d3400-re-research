@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 476" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect x="0.5" y="0.5" width="959" height="475" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="28" y="38" font-size="19" font-weight="700" fill="#1b1f24">Why menu mods are blocked — the base+offset wall</text>
+  <text x="28" y="58" font-size="12.5" fill="#6b7682">We found the menu tables. The chain of dependencies that reaches them ends outside the firmware file.</text>
+
+  <!-- LEFT chain -->
+  <g>
+    <rect x="28" y="76" width="320" height="52" rx="8" fill="#eef2f6" stroke="#aeb8c2"/>
+    <text x="188" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b1f24">Goal: add menu options</text>
+    <text x="188" y="116" text-anchor="middle" font-size="11" fill="#44505c">NR strength picker, split toggles, ranges…</text>
+
+    <rect x="28" y="150" width="320" height="52" rx="8" fill="#e8f3ec" stroke="#5aa06f"/>
+    <text x="188" y="172" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b6b38">Menu / option tables — FOUND ✓</text>
+    <text x="188" y="190" text-anchor="middle" font-size="11" font-family="monospace" fill="#2a4733">0x9134E920 · 0x903113C8</text>
+
+    <rect x="28" y="224" width="320" height="52" rx="8" fill="#fff6e6" stroke="#e0b65c"/>
+    <text x="188" y="246" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b1f24">Reached by runtime base + offset</text>
+    <text x="188" y="264" text-anchor="middle" font-size="11" fill="#8a5a00">no literal · no MOVW/MOVT · no xref</text>
+
+    <rect x="28" y="298" width="320" height="52" rx="8" fill="#fff6e6" stroke="#e0b65c"/>
+    <text x="188" y="320" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b1f24">Base is written into RAM at boot</text>
+    <text x="188" y="338" text-anchor="middle" font-size="11" fill="#8a5a00">then the table is indexed off it</text>
+
+    <rect x="28" y="372" width="320" height="52" rx="8" fill="#fdecec" stroke="#cf6b6b"/>
+    <text x="188" y="394" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8a1f1f">Base value comes from the mask ROM ✗</text>
+    <text x="188" y="412" text-anchor="middle" font-size="11" fill="#5a2525">— which is not in the firmware file</text>
+  </g>
+  <g stroke="#6b7682" stroke-width="2" fill="none" marker-end="url(#ah3)">
+    <path d="M188 128 V148"/><path d="M188 202 V222"/><path d="M188 276 V296"/><path d="M188 350 V370"/>
+  </g>
+  <defs><marker id="ah3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#6b7682"/></marker></defs>
+
+  <!-- RIGHT: the wall -->
+  <rect x="376" y="76" width="556" height="138" rx="9" fill="#fdecec" stroke="#cf6b6b"/>
+  <text x="396" y="102" font-size="14.5" font-weight="700" fill="#8a1f1f">The wall</text>
+  <text x="396" y="126" font-size="12" fill="#5a2525">The on-chip mask ROM boots the SoC, sets up CPU registers and</text>
+  <text x="396" y="144" font-size="12" fill="#5a2525">peripherals, then jumps into b1480 with that state already built.</text>
+  <text x="396" y="162" font-size="12" fill="#5a2525">None of it is in the file, so b1480's entry is not a cold-start entry.</text>
+  <text x="396" y="188" font-size="12.5" font-weight="700" fill="#8a1f1f">→ cold emulation diverges to pc=0 in ~12 instructions.</text>
+
+  <!-- RIGHT: what the tracer reaches -->
+  <rect x="376" y="230" width="556" height="100" rx="9" fill="#e8f3ec" stroke="#5aa06f"/>
+  <text x="396" y="256" font-size="14.5" font-weight="700" fill="#1b6b38">What the tracer DOES crack</text>
+  <text x="396" y="280" font-size="12" fill="#2a4733">emu_trace.py resolves base+offset at runtime for any function that</text>
+  <text x="396" y="298" font-size="12" fill="#2a4733">self-resolves its globals — it mapped the NR engine cold (CFG+0x38C).</text>
+  <text x="396" y="320" font-size="12" fill="#2a4733">The only gap is the globals the <tspan font-weight="700">boot path</tspan> populates.</text>
+
+  <!-- RIGHT: ways through -->
+  <rect x="376" y="346" width="556" height="78" rx="9" fill="#e9f0f6" stroke="#6f93b5"/>
+  <text x="396" y="372" font-size="13" font-weight="700" fill="#1f4a6b">Ways through (for a successor)</text>
+  <text x="396" y="394" font-size="11.5" fill="#2a3a47">1 · Dump live RAM from a running camera (JTAG/UART) → hand the base to the tracer.</text>
+  <text x="396" y="412" font-size="11.5" fill="#2a3a47">2 · Dump &amp; emulate the mask ROM first.   3 · Hand-build a partial-boot harness.</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 384" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect x="0.5" y="0.5" width="959" height="383" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="28" y="38" font-size="19" font-weight="700" fill="#1b1f24">Locatability tiers — what can be modded, and why</text>
+  <text x="28" y="58" font-size="12.5" fill="#6b7682">Every candidate mod sorts into one of three tiers by how its data can be found in the firmware.</text>
+
+  <!-- column headers -->
+  <text x="44" y="86" font-size="11" font-weight="700" fill="#8a8f96">TIER</text>
+  <text x="150" y="86" font-size="11" font-weight="700" fill="#8a8f96">HOW IT'S FOUND</text>
+  <text x="520" y="86" font-size="11" font-weight="700" fill="#8a8f96">EXAMPLE</text>
+  <text x="776" y="86" font-size="11" font-weight="700" fill="#8a8f96">STATUS</text>
+
+  <!-- T1 -->
+  <rect x="28" y="96" width="904" height="74" rx="9" fill="#e8f3ec" stroke="#5aa06f"/>
+  <text x="46" y="128" font-size="20" font-weight="700" fill="#1b6b38">T1</text>
+  <text x="46" y="148" font-size="10.5" fill="#2a4733">data table</text>
+  <text x="150" y="124" font-size="12.5" fill="#1b1f24">Unique byte-signature table — greppable,</text>
+  <text x="150" y="143" font-size="12.5" fill="#1b1f24">its structure matches the known modes.</text>
+  <text x="520" y="124" font-size="12.5" font-weight="600" fill="#1b1f24">Movie bitrate 64/54 Mbps</text>
+  <text x="520" y="143" font-size="11" font-family="monospace" fill="#44505c">28-byte records @0x90335B00</text>
+  <circle cx="786" cy="129" r="5" fill="#1b6b38"/>
+  <text x="798" y="127" font-size="12.5" font-weight="700" fill="#1b6b38">BUILT</text>
+  <text x="798" y="145" font-size="11" fill="#2a4733">flashed on hardware</text>
+
+  <!-- T2 -->
+  <rect x="28" y="178" width="904" height="74" rx="9" fill="#e9f0f6" stroke="#6f93b5"/>
+  <text x="46" y="210" font-size="20" font-weight="700" fill="#1f4a6b">T2</text>
+  <text x="46" y="230" font-size="10.5" fill="#2a3a47">CFG byte</text>
+  <text x="150" y="206" font-size="12.5" fill="#1b1f24">Config byte reached via a labelled reader</text>
+  <text x="150" y="225" font-size="12.5" fill="#1b1f24">function — anchored, then patched engine-side.</text>
+  <text x="520" y="206" font-size="12.5" font-weight="600" fill="#1b1f24">High-ISO NR → HIGH</text>
+  <text x="520" y="225" font-size="11" font-family="monospace" fill="#44505c">CFG+0x38C via FUN_90144174</text>
+  <circle cx="786" cy="211" r="5" fill="#1f4a6b"/>
+  <text x="798" y="209" font-size="12.5" font-weight="700" fill="#1f4a6b">BUILT</text>
+  <text x="798" y="227" font-size="11" fill="#2a3a47">emulation-verified</text>
+
+  <!-- T3 -->
+  <rect x="28" y="260" width="904" height="100" rx="9" fill="#fdecec" stroke="#cf6b6b"/>
+  <text x="46" y="296" font-size="20" font-weight="700" fill="#8a1f1f">T3</text>
+  <text x="46" y="316" font-size="10.5" fill="#5a2525">resource</text>
+  <text x="150" y="290" font-size="12.5" fill="#1b1f24">Base + offset / ID-driven — the table has</text>
+  <text x="150" y="309" font-size="12.5" fill="#1b1f24">no static reference anywhere in the code.</text>
+  <text x="150" y="332" font-size="11" fill="#8a1f1f">The base is written at boot → needs a working emulator or a live RAM dump.</text>
+  <text x="520" y="290" font-size="12.5" font-weight="600" fill="#1b1f24">All menu-selectable options</text>
+  <text x="520" y="309" font-size="11" fill="#44505c">NR picker, split toggles, ISO/EC</text>
+  <text x="520" y="327" font-size="11" fill="#44505c">&amp; timer ranges, OSD overlays</text>
+  <circle cx="786" cy="295" r="5" fill="#8a1f1f"/>
+  <text x="798" y="293" font-size="12.5" font-weight="700" fill="#8a1f1f">WALLED</text>
+  <text x="798" y="311" font-size="11" fill="#5a2525">tables found, wiring</text>
+  <text x="798" y="327" font-size="11" fill="#5a2525">not provable statically</text>
+</svg>
